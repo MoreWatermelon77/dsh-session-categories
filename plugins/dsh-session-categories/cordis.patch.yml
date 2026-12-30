@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-session-categories
+      name: '@local/dsh-session-categories'
+      config: {}
