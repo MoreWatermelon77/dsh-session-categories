@@ -1,16 +1,16 @@
 # DSH Session Categories / 会话归类
 
-一个为 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 打造的本地插件：在侧边栏提供 **「原始」** 与 **「归类」** 两个独立模块。**原始** 模块保留 DSH 原生工作区浏览器 UI，让未归类的工作继续留在原始的工作区列表中；**归类** 模块单独展示自定义的工作区归类、工作区内的会话归类以及归入其中的会话。
+一个为 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 打造的本地插件：在侧边栏提供 **「原始」** 与 **「归类」** 两个独立模块。**原始** 模块保留 DSH 原生工作区浏览器 UI，让未归类的工作继续留在原始的工作区列表中；**归类** 模块展示自定义工作区归类及其工作区，并在每个工作区内展示对应会话（已归入会话归类的按归类分组，其余会话也会显示）。
 
-A local plugin for DeepSeek Harness that keeps the native workspace browser intact and adds a separate categorized view: organize workspaces and their sessions into collapsible custom categories in the sidebar.
+A local plugin for DeepSeek Harness that keeps the native workspace browser intact and adds a separate categorized view: organize workspaces and their sessions into collapsible custom categories in the sidebar while keeping every session visible inside its categorized workspace.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## 功能
 
-- **原始 / 归类双模块**：侧边栏「工作区」区域顶部常驻切换条。选择「原始」时直接渲染 DSH 原生 `ui-workspace` 工作区浏览器，原生搜索、分组/平铺、排序、拖拽、视图选项和行内操作全部保留；选择「归类」时仅展示已归类的内容。
+- **原始 / 归类双模块**：侧边栏「工作区」区域顶部常驻切换条。选择「原始」时直接渲染 DSH 原生 `ui-workspace` 工作区浏览器，原生搜索、分组/平铺、排序、拖拽、视图选项和行内操作全部保留；选择「归类」时展示自定义归类及归类工作区下的会话。
 - **工作区归类**：自定义名称、重命名、折叠/展开、删除。归类只保存已归入的工作区。
-- **会话归类**：每个工作区独立维护自己的会话归类，可自定义名称、重命名、折叠/展开、删除。归类模块按「工作区归类 → 工作区 → 会话归类 → 会话」嵌套展示。
+- **会话归类**：每个工作区独立维护自己的会话归类，可自定义名称、重命名、折叠/展开、删除。归类模块按「工作区归类 → 工作区 → 会话归类 → 会话」嵌套展示；尚未加入会话归类的会话仍会展示在所属工作区内。
 - **右键 / ⋯ 菜单归类**：在工作区或会话的原生上下文菜单中提供 **归入工作区归类 ▸**、**归入会话归类 ▸** 子菜单，以及管理工作区/会话归类的入口；原生重命名、删除、置顶、归档、分叉等操作保留。
 - **管理抽屉**：点击侧边栏底部的 **会话归类** 打开，可新建、重命名、删除归类，并在行内选择器中移动/移出成员。抽屉与归类模块共用同一份数据并实时同步。
 - **界面**：浅色 / 深色主题、键盘导航与焦点回退、折叠栏模式、国际化文案（简体中文 / English）。
@@ -28,20 +28,22 @@ A local plugin for DeepSeek Harness that keeps the native workspace browser inta
   ├─ 未分组会话（不隶属于任何工作区的会话）
   └─ 已归档会话
 
-[归类]  只显示已归类内容
+[归类]  展示已归类的工作区与其中的会话
   ├─ 重点开发（工作区归类，可折叠）
   │  └─ ws-alpha（工作区，可折叠）
   │     ├─ 登录与支付（会话归类，可折叠）
   │     │  └─ 会话 A
-  │     └─ 文档整理（会话归类，可折叠）
-  │        └─ 会话 B
+  │     ├─ 文档整理（会话归类，可折叠）
+  │     │  └─ 会话 B
+  │     └─ 未归类会话
+  │        └─ 会话 C
   └─ 公司项目（工作区归类，可折叠）
      └─ ws-gamma
 ```
 
 - **原始模块**：DSH 原生 `WorkspaceBrowser`。未归类的工作直接留在原生列表中。
-- **归类模块**：只显示自定义的工作区归类、归入其中的工作区，以及这些工作区里已归入会话归类的会话。未归类的项留在原始模块中，并按 DSH 原始方式保存和展示。
-- **不再有「未归类工作区」分区**：未归类的工作区不会写入 `categories.json`，也不会在归类模块或管理抽屉中单独列出。
+- **归类模块**：显示自定义的工作区归类、归入其中的工作区，以及这些工作区对应的会话。已加入会话归类的会话按归类分组展示；尚未加入会话归类的会话也会显示在该工作区内（存在会话归类时显示在「未归类会话」分组下，没有会话归类时直接列在工作区下）。未归类的工作区仍只留在原始模块中。
+- **不再有「未归类工作区」分区**：未归类的工作区不会写入 `categories.json`，也不会在归类模块或管理抽屉中单独列出；归类模块也不会列出不属于任何归类工作区的会话。
 
 ## 删除规则
 
@@ -70,7 +72,7 @@ A local plugin for DeepSeek Harness that keeps the native workspace browser inta
 - 当前针对 DSH `0.3.0-rc.5` 开发（`engines.dsh: ^0.3.0-rc.5`）。
 - 归类模块使用插件自带的紧凑列表，不渲染 DSH 原生行内插槽（如 `sidebar.session.row.trailing` 的第三方内容），但保留 DSH 原生上下文菜单（重命名、删除、置顶、归档、分叉等）和新建/打开会话。
 - 一个工作区、一个会话各自最多属于一个同级归类；不支持嵌套归类。
-- 归类模块仅显示普通非空会话：空白新会话只在它是当前会话时显示，子代理会话与侧边会话不显示；已归类但已归档的会话不出现在归类模块中，可在原始模块的归档视图中查看。
+- 归类模块仅显示普通非空会话：空白新会话只在它是当前会话时显示，子代理会话与侧边会话不显示；归类工作区下未加入会话归类的普通会话也会展示，已归档的会话不出现在归类模块中，可在原始模块的归档视图中查看。
 - 不隶属于任何工作区的会话只在原始模块中显示，不能加入会话归类。
 
 ## 验证
