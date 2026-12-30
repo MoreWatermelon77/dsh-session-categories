@@ -1,0 +1,11 @@
+.tmp/
+.publish/
+.e2e/
+backup-*/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime category data written by the plugin (personal workspace/session IDs)
+plugins/dsh-session-categories/state/
