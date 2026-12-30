@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-session-categories",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Organize DSH workspaces and their sessions into collapsible custom categories directly in the sidebar.",
   "type": "module",
