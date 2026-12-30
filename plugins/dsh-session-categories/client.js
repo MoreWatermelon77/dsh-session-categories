@@ -121,7 +121,6 @@ window.__ModuleLoader__.load({
       browserLoading: '正在加载工作区…',
       browserLoadingSessions: '正在加载会话…',
       browserNoSessions: '暂无会话',
-      browserNoCategorizedSessions: '暂无已归类会话',
       browserNoCategorizedContent: '还没有归类内容',
       browserNoCategorizedContentHint: '在「工作区」模块中，通过工作区或会话的右键菜单把它们归入归类。',
       browserNewSession: '新会话',
@@ -256,7 +255,6 @@ window.__ModuleLoader__.load({
       browserLoading: 'Loading workspaces…',
       browserLoadingSessions: 'Loading sessions…',
       browserNoSessions: 'No sessions yet',
-      browserNoCategorizedSessions: 'No categorized sessions',
       browserNoCategorizedContent: 'No categorized content yet',
       browserNoCategorizedContentHint: 'In the Workspaces module, use a workspace or session context menu to assign it to a category.',
       browserNewSession: 'New session',
@@ -2210,9 +2208,13 @@ window.__ModuleLoader__.load({
           }
         }
         const grouped = new Map()
+        const unassigned = []
         for (const session of sorted) {
           const categoryId = membership.get(session.id)
-          if (categoryId === undefined) continue
+          if (categoryId === undefined) {
+            unassigned.push(session)
+            continue
+          }
           const bucket = grouped.get(categoryId)
           if (bucket) bucket.push(session)
           else grouped.set(categoryId, [session])
@@ -2227,7 +2229,7 @@ window.__ModuleLoader__.load({
           workspace,
           workspaceMatches,
           groups,
-          unassignedSessions: [],
+          unassignedSessions: sortBrowserSessions(unassigned, pinnedSet),
           visibleCount: sorted.length,
           hasCategories: groups.length > 0,
         }
@@ -2393,9 +2395,7 @@ window.__ModuleLoader__.load({
           ? h('p', { className: 'dsh-sc-bw-empty' }, t('browserLoadingSessions'))
           : node.visibleCount === 0
             ? h('p', { className: 'dsh-sc-bw-empty' }, t('browserNoSessions'))
-            : node.groups.length === 0 && node.unassignedSessions.length === 0
-              ? h('p', { className: 'dsh-sc-bw-empty' }, t('browserNoCategorizedSessions'))
-              : h(Fragment, null,
+            : h(Fragment, null,
               node.groups.map((group) => {
                 const groupExpanded = searching || !group.category.collapsed
                 return h('div', { key: group.category.id, className: 'dsh-sc-bw-scat' },
